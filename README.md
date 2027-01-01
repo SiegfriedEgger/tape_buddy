@@ -12,6 +12,9 @@ Tool for creating mixtapes on cassette or reel-to-reel. It runs in the browser o
 - Colours: 80s, Windows XP, macOS 15
 - Play side A or B in Apple Music via a copied AppleScript (Mac only, tracks must be in your library, not yet tested)
 
+### Mac app
+Plays a whole side straight from Apple Music, no library entries or scripts needed. Requires macOS 14+, an Apple Music subscription and Apple's free Command Line Tools. Run `bash mac/build.sh`; it builds and opens `mac/Tape Buddy.app`. Lossless playback could not be verified.
+
 ## Deutsch
 Tool zum Erstellen von Mixtapes auf Kassette oder Tonband. Es läuft im Browser auf Mac und PC ohne Installation: `tape-buddy.html` herunterladen und öffnen.
 
@@ -23,3 +26,6 @@ Tool zum Erstellen von Mixtapes auf Kassette oder Tonband. Es läuft im Browser 
 - Sprachen: Deutsch, Englisch, Französisch, Spanisch
 - Farben: 80er, Windows XP, macOS 15
 - Seite A oder B in Apple Music abspielen per kopiertem AppleScript (nur Mac, Titel müssen in der Mediathek sein, noch ungetestet)
+
+### Mac-App
+Spielt eine ganze Seite direkt aus Apple Music ab, ohne Mediathek und ohne Skript. Braucht macOS 14+, ein Apple-Music-Abo und Apples kostenlose Command Line Tools. `bash mac/build.sh` baut und öffnet `mac/Tape Buddy.app`. Ob die Wiedergabe lossless ist, ließ sich nicht prüfen.
