@@ -10,7 +10,7 @@ Tool for creating mixtapes on cassette or reel-to-reel. It runs in the browser o
 - Print J-card and labels, or a box insert (scale 100 %)
 - Languages: German, English, French, Spanish
 - Colours: 80s, Windows XP, macOS 15
-- AppleScript for Apple Music playlists (Mac only, not yet tested)
+- Play side A or B in Apple Music via a copied AppleScript (Mac only, tracks must be in your library, not yet tested)
 
 ## Deutsch
 Tool zum Erstellen von Mixtapes auf Kassette oder Tonband. Es läuft im Browser auf Mac und PC ohne Installation: `tape-buddy.html` herunterladen und öffnen.
@@ -22,4 +22,4 @@ Tool zum Erstellen von Mixtapes auf Kassette oder Tonband. Es läuft im Browser 
 - J-Card und Labels bzw. Schachteleinleger drucken (Skalierung 100 %)
 - Sprachen: Deutsch, Englisch, Französisch, Spanisch
 - Farben: 80er, Windows XP, macOS 15
-- AppleScript für Apple-Music-Playlisten (nur Mac, noch ungetestet)
+- Seite A oder B in Apple Music abspielen per kopiertem AppleScript (nur Mac, Titel müssen in der Mediathek sein, noch ungetestet)
