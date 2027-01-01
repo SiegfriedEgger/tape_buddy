@@ -9,6 +9,7 @@ if ! xcode-select -p >/dev/null 2>&1; then
 fi
 PAGE="tape-buddy.html"; [ -f "$PAGE" ] || PAGE="../tape-buddy.html"
 APP="Tape Buddy.app"
+if pgrep -xq TapeBuddy; then echo "Bitte Tape Buddy zuerst beenden / please quit Tape Buddy first."; exit 1; fi
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 cp "$PAGE" "$APP/Contents/Resources/tape-buddy.html"
 SET="$(mktemp -d)/icon.iconset"; mkdir -p "$SET"
@@ -26,10 +27,11 @@ cat > "$APP/Contents/Info.plist" <<'PLIST'
 <key>CFBundleName</key><string>Tape Buddy</string>
 <key>CFBundleIconFile</key><string>icon</string>
 <key>CFBundlePackageType</key><string>APPL</string>
-<key>CFBundleShortVersionString</key><string>1.0</string>
+<key>CFBundleShortVersionString</key><string>1.1</string>
 <key>CFBundleVersion</key><string>1</string>
 <key>LSMinimumSystemVersion</key><string>14.0</string>
 <key>NSAppleMusicUsageDescription</key><string>Tape Buddy spielt deine Bandseiten aus Apple Music ab.</string>
+<key>NSAudioCaptureUsageDescription</key><string>Nur für die Pegelanzeige: Tape Buddy misst die Lautstärke, es wird nichts gespeichert.</string>
 <key>NSHighResolutionCapable</key><true/>
 </dict></plist>
 PLIST
