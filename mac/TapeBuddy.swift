@@ -20,6 +20,7 @@ struct Command: Decodable {
     let run: Int?
     let meter: Bool?
     let on: Bool?
+    let text: String?
     let tracks: [TrackItem]?
 }
 
@@ -286,6 +287,34 @@ final class Deck {
     }
 }
 
+/// Keeps tapes and templates in a file, so they survive a cleared web cache.
+enum Store {
+    private static var file: URL? {
+        guard let base = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first else { return nil }
+        let folder = base.appendingPathComponent("Tape Buddy", isDirectory: true)
+        try? FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        return folder.appendingPathComponent("tapes.json")
+    }
+
+    static func write(_ text: String) {
+        guard let file, isValid(Data(text.utf8)) else { return }
+        do { try Data(text.utf8).write(to: file, options: .atomic) } catch {
+            NSLog("Tape Buddy: saving failed: %@", error.localizedDescription)
+        }
+    }
+
+    /// Script that hands the saved data to the page before it starts.
+    static func script() -> String? {
+        guard let file, let data = try? Data(contentsOf: file), isValid(data),
+              let text = String(data: data, encoding: .utf8) else { return nil }
+        return "window.tbStored = \(text);"
+    }
+
+    private static func isValid(_ data: Data) -> Bool {
+        (try? JSONSerialization.jsonObject(with: data)) is [String: Any]
+    }
+}
+
 @MainActor
 final class Bridge: NSObject, WKScriptMessageHandler, WKUIDelegate, WKNavigationDelegate {
     let deck = Deck()
@@ -314,6 +343,8 @@ final class Bridge: NSObject, WKScriptMessageHandler, WKUIDelegate, WKNavigation
         case "stop": deck.stop()
         case "meter":
             if command.on == true { deck.meter.start(temporary: true) } else { deck.meter.stop() }
+        case "store":
+            if let text = command.text { Store.write(text) }
         case "print": printPage()
         default: break
         }
@@ -368,6 +399,10 @@ struct WebPage: NSViewRepresentable {
         let config = WKWebViewConfiguration()
         config.mediaTypesRequiringUserActionForPlayback = []
         config.userContentController.add(context.coordinator, name: "tapebuddy")
+        if let saved = Store.script() {
+            config.userContentController.addUserScript(
+                WKUserScript(source: saved, injectionTime: .atDocumentStart, forMainFrameOnly: true))
+        }
         let view = WKWebView(frame: .zero, configuration: config)
         view.uiDelegate = context.coordinator
         view.navigationDelegate = context.coordinator

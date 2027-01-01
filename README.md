@@ -8,6 +8,7 @@ Tool for creating mixtapes on cassette or reel-to-reel. It runs in the browser o
 - Preview every track (30 seconds) to check it is the right one
 - Load a playlist export (.txt) or audio files, or type tracks
 - Split onto side A and B: best fit or keep the order
+- Tapes are kept automatically; save any tape as a template for new ones
 - Print J-card and labels, or a box insert (scale 100 %)
 - Languages: German, English, French, Spanish
 - Colours: 80s, Windows XP, macOS 15
@@ -24,6 +25,7 @@ Tool zum Erstellen von Mixtapes auf Kassette oder Tonband. Es läuft im Browser 
 - Jeden Titel vorhören (30 Sekunden), um die Version zu prüfen
 - Playlist-Export (.txt) oder Audiodateien laden, oder Titel eintippen
 - Auf Seite A und B verteilen: optimal füllen oder Reihenfolge behalten
+- Tapes werden automatisch gespeichert, jedes lässt sich als Vorlage sichern
 - J-Card und Labels bzw. Schachteleinleger drucken (Skalierung 100 %)
 - Sprachen: Deutsch, Englisch, Französisch, Spanisch
 - Farben: 80er, Windows XP, macOS 15
