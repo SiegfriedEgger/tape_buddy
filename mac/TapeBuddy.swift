@@ -388,7 +388,14 @@ final class Bridge: NSObject, WKScriptMessageHandler, WKUIDelegate, WKNavigation
     @objc(webView:decidePolicyForNavigationAction:decisionHandler:)
     func webView(_ webView: WKWebView, decidePolicyFor navigationAction: WKNavigationAction,
                  decisionHandler: @escaping @MainActor @Sendable (WKNavigationActionPolicy) -> Void) {
-        decisionHandler(navigationAction.request.url?.isFileURL == true ? .allow : .cancel)
+        let url = navigationAction.request.url
+        if url?.isFileURL == true { return decisionHandler(.allow) }
+        decisionHandler(.cancel)
+        // Links to a track open in the Music app.
+        if navigationAction.navigationType == .linkActivated, let url, url.scheme == "music",
+           ["music.apple.com", "itunes.apple.com"].contains(url.host ?? "") {
+            NSWorkspace.shared.open(url)
+        }
     }
 }
 
