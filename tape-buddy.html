@@ -71,6 +71,7 @@ body.mac{background:#ececef;font-family:-apple-system,BlinkMacSystemFont,Inter,"
 details{margin-top:8px}summary{cursor:pointer;margin-bottom:6px}#hits button{display:flex;width:100%;justify-content:space-between;gap:8px;text-align:left;margin-top:4px}
 .xp #drop{border-color:#0054e3}.mac #drop{border-color:#007aff}.xp #drop.hot,.mac #drop.hot{background:#e5f0ff}
 button.go,.xp button.go,.mac button.go{background:#1f9d3a;border-color:#14702a;color:#fff;font-weight:700}button:disabled{opacity:.45;cursor:default}
+a.am{text-decoration:none;color:inherit;padding:0 6px}
 </style></head><body>
 <main>
 <header><h1><svg viewBox="0 0 46 34" aria-label="Kassette"><rect x="1" y="3" width="44" height="28" rx="3" fill="#161616"/><rect x="5" y="7" width="36" height="16" rx="1" fill="#f7b718"/><rect x="5" y="7" width="36" height="4" fill="#c8102e"/><rect x="11" y="13" width="24" height="8" rx="4" fill="#fff"/><circle cx="16" cy="17" r="2.5" fill="#161616"/><circle cx="30" cy="17" r="2.5" fill="#161616"/><path d="M11 31l3-5h18l3 5z" fill="#77746c"/></svg>Tape <span>Buddy</span><svg viewBox="0 0 34 34" aria-label="Bandspule" style="width:36px;height:36px"><circle cx="17" cy="17" r="16" fill="#b9b9b3" stroke="#161616" stroke-width="1.5"/><g fill="#161616"><path d="M17 4a13 13 0 0 1 8 2.8l-5 6.4a5 5 0 0 0-3-1z"/><path d="M29 22a13 13 0 0 1-5.800 6.400l-3.500-7.400a5 5 0 0 0 2-2.300z"/><path d="M6 24.500a13 13 0 0 1-1.700-8.500l8.100.5a5 5 0 0 0 .6 3.100z"/></g><circle cx="17" cy="17" r="3" fill="#c8102e"/></svg></h1><div><button id="mk" data-i="cas">Kassette</button> <button id="mr" data-i="reel">Tonband</button></div></header><div class="stripes"></div>
@@ -125,13 +126,14 @@ function best(list){const C=cap()+S.gap;if(C<=0)return new Set();const from=Arra
  for(const t of list){const w=t.sec+S.gap;for(let c=C;c>=w;c--)if(!from[c]&&from[c-w])from[c]={t,p:c-w}}
  let c=C;while(!from[c])c--;const out=new Set();while(c){out.add(from[c].t);c=from[c].p}return out}
 function optimize(){S.tracks.forEach(t=>t.side='X');const a=best(S.tracks);a.forEach(t=>t.side='A');best(S.tracks.filter(t=>!a.has(t))).forEach(t=>t.side='B')}
+const amUrl=t=>(t.url||'https://music.apple.com/'+((navigator.language||'').split('-')[1]||'AT').toLowerCase()+'/search?term='+encodeURIComponent(label(t))).replace(/^https:/,'music:');
 function render(){
  document.documentElement.lang=S.lang;document.querySelector('[data-theme="80"]').textContent={de:'80er',en:'80s',fr:'Années 80',es:'Años 80'}[S.lang]||'80er';$('lang').value=S.lang;document.querySelectorAll('[data-i]').forEach(e=>e.textContent=L(e.dataset.i));$('in').placeholder=L('ph');$('q').placeholder=L('q');$('name').placeholder=L('name');
  document.body.className=S.theme==='80'?'':S.theme;document.querySelectorAll('[data-theme]').forEach(b=>{b.className=b.dataset.theme===S.theme?'on':'';b.onclick=()=>{S.theme=b.dataset.theme;render()}});
  $('mk').className=S.mode==='k'?'on':'';$('mr').className=S.mode==='r'?'on':'';$('kas').style.display=S.mode==='k'?'':'none';$('reel').style.display=S.mode==='r'?'':'none';$('m').value=S.m;$('v').value=S.v;$('info').textContent=`${fmt(full())} ${L('perside')}`+(S.mode==='r'?' · '+L('qt'):'');$('prn').textContent=L(S.mode==='r'?'prnR':'prnK');
  $('c60').className=S.len===60?'on':'';$('c90').className=S.len===90?'on':'';
  $('sides').innerHTML=['A','B','X'].map(k=>{const a=side(k),u=used(a),c=cap();if(k==='X'&&!a.length)return'';
-  return`<section class="${k!=='X'&&u>c?'over':''}"><h2>${k==='X'?L('rest'):L('side')+' '+k}</h2>${k==='X'?'':`<div class="bar"><i style="width:${Math.min(100,u/c*100||0)}%"></i></div><small>${fmt(u)} ${L('used')} · ${fmt(c-u)} ${L('free')}</small> ${a.some(t=>files[t.id])?`<button data-play="${k}">▶ ${L('play')}</button> <button data-stop="1">■</button>`:''}`}<ol>${a.map(t=>`<li><span title="${esc(label(t))}">${playing===t.id?'▶ ':''}${esc(label(t))}</span><small>${fmt(t.sec)}</small><button title="${L('up')}" data-up="${t.id}">↑</button>${['A','B','X'].filter(x=>x!==k).map(x=>`<button data-to="${x}" data-id="${t.id}">${x==='X'?'–':x}</button>`).join('')}<button title="${L('del')}" data-del="${t.id}">✕</button></li>`).join('')}</ol></section>`}).join('');
+  return`<section class="${k!=='X'&&u>c?'over':''}"><h2>${k==='X'?L('rest'):L('side')+' '+k}</h2>${k==='X'?'':`<div class="bar"><i style="width:${Math.min(100,u/c*100||0)}%"></i></div><small>${fmt(u)} ${L('used')} · ${fmt(c-u)} ${L('free')}</small> ${a.some(t=>files[t.id])?`<button data-play="${k}">▶ ${L('play')}</button> <button data-stop="1">■</button>`:''}`}<ol>${a.map(t=>`<li><span title="${esc(label(t))}">${playing===t.id?'▶ ':''}${esc(label(t))}</span><a class="am" title="Apple Music" href="${esc(amUrl(t))}">♫</a><small>${fmt(t.sec)}</small><button title="${L('up')}" data-up="${t.id}">↑</button>${['A','B','X'].filter(x=>x!==k).map(x=>`<button data-to="${x}" data-id="${t.id}">${x==='X'?'–':x}</button>`).join('')}<button title="${L('del')}" data-del="${t.id}">✕</button></li>`).join('')}</ol></section>`}).join('');
  if(typeof asButtons==='function'&&window.asReady)asButtons();
  save()}
 $('sides').onclick=e=>{const d=e.target.dataset;
@@ -169,7 +171,9 @@ function buildPrint(){const n=esc(S.name||'Mixtape'),A=side('A'),B=side('B'),siz
 addEventListener('beforeprint',buildPrint);$('prn').onclick=()=>{buildPrint();window.print()};
 function appleScript(k){const q=t=>'"'+t.replace(/\\/g,'\\\\').replace(/"/g,'\\"')+'"',pn=q('Tape Buddy '+L('side')+' '+k);
  let s=`tell application "Music"\n set notFound to {}\n if exists user playlist ${pn} then\n  set thePlaylist to user playlist ${pn}\n  delete tracks of thePlaylist\n else\n  set thePlaylist to make new user playlist with properties {name:${pn}}\n end if\n`;
- for(const t of side(k))s+=` try\n  duplicate (first track of library playlist 1 whose name is ${q(t.title)}${t.artist?' and artist is '+q(t.artist):''}) to thePlaylist\n on error\n  set end of notFound to ${q(label(t))}\n end try\n`;
+ const who=(t,op)=>t.artist?` and artist ${op} ${q(t.artist)}`:'';
+ for(const t of side(k)){const base=t.title.replace(/\s*[\(\[].*$/,'')||t.title;
+  s+=` try\n  duplicate (first track of library playlist 1 whose name is ${q(t.title)}${who(t,'is')}) to thePlaylist\n on error\n  try\n   duplicate (first track of library playlist 1 whose name begins with ${q(base)}${who(t,'contains')}) to thePlaylist\n  on error\n   set end of notFound to ${q(label(t))}\n  end try\n end try\n`}
  return s+` if (count of notFound) > 0 then\n  set AppleScript's text item delimiters to return\n  display dialog ${q(L('missing'))} & return & (notFound as text)\n end if\n if (count of tracks of thePlaylist) > 0 then\n  set shuffle enabled to false\n  set song repeat to off\n  play thePlaylist\n end if\nend tell\n`}
 async function copyScript(k){const text=appleScript(k),box=$('script');box.value=text;
  try{await navigator.clipboard.writeText(text);box.hidden=true}catch(e){box.hidden=false;box.select();if(!document.execCommand('copy'))return $('asmsg').textContent=L('copyfail');box.hidden=true}
@@ -186,7 +190,7 @@ let jp=0;
 const api=url=>new Promise((ok,no)=>{const n='tbcb'+(++jp),el=document.createElement('script'),end=()=>{clearTimeout(t);el.remove();window[n]=()=>{}},t=setTimeout(()=>{end();no()},8000);
  window[n]=d=>{end();ok(d.results||[])};el.onerror=()=>{end();no()};el.src=url+'&callback='+n;document.head.appendChild(el)});
 const store=h=>h||((navigator.language||'').split('-')[1]||'AT').toLowerCase();
-const addHit=h=>push(h.trackName,h.artistName,h.trackTimeMillis/1000);
+const addHit=h=>{push(h.trackName,h.artistName,h.trackTimeMillis/1000).url=h.trackViewUrl||''};
 const isSong=h=>h.wrapperType==='track'&&h.trackName&&h.trackTimeMillis>0;
 const say=t=>$('msg').textContent=t;
 async function links(urls){let n=0;try{for(const u of urls){let x;try{x=new URL(u)}catch(e){continue}
