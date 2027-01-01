@@ -5,6 +5,7 @@ Tool for creating mixtapes on cassette or reel-to-reel. It runs in the browser o
 
 - Cassette (C60/C90) or reel tape (360–1080 m at 9.5 / 19 / 38 cm/s)
 - Drag or paste tracks and Apple Music links, or search the Apple catalogue (internet needed)
+- Preview every track (30 seconds) to check it is the right one
 - Load a playlist export (.txt) or audio files, or type tracks
 - Split onto side A and B: best fit or keep the order
 - Print J-card and labels, or a box insert (scale 100 %)
@@ -20,6 +21,7 @@ Tool zum Erstellen von Mixtapes auf Kassette oder Tonband. Es läuft im Browser 
 
 - Kassette (C60/C90) oder Tonband (360–1080 m bei 9,5 / 19 / 38 cm/s)
 - Titel und Apple-Music-Links ziehen oder einfügen, oder im Apple-Katalog suchen (Internet nötig)
+- Jeden Titel vorhören (30 Sekunden), um die Version zu prüfen
 - Playlist-Export (.txt) oder Audiodateien laden, oder Titel eintippen
 - Auf Seite A und B verteilen: optimal füllen oder Reihenfolge behalten
 - J-Card und Labels bzw. Schachteleinleger drucken (Skalierung 100 %)

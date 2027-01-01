@@ -208,6 +208,7 @@ struct WebPage: NSViewRepresentable {
 
     func makeNSView(context: Context) -> WKWebView {
         let config = WKWebViewConfiguration()
+        config.mediaTypesRequiringUserActionForPlayback = []
         config.userContentController.add(context.coordinator, name: "tapebuddy")
         let view = WKWebView(frame: .zero, configuration: config)
         view.uiDelegate = context.coordinator

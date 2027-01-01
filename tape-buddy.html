@@ -73,6 +73,7 @@ details{margin-top:8px}summary{cursor:pointer;margin-bottom:6px}#hits button{dis
 button.go,.xp button.go,.mac button.go{background:#1f9d3a;border-color:#14702a;color:#fff;font-weight:700}button:disabled{opacity:.45;cursor:default}
 a.am{text-decoration:none;color:inherit;padding:0 6px}
 .native a.am{display:none}#deck{flex-basis:100%}#deck[hidden]{display:none}#deck b{display:block;font-size:17px;margin:6px 0}#deck button{margin-top:8px}
+#hits div{display:flex;gap:6px;margin-top:4px}#hits button{margin-top:0}#hits button.pre{width:auto;flex:none;justify-content:center}button.pre{min-width:34px;text-align:center}button.pre.on,.xp button.pre.on,.mac button.pre.on{background:#1f9d3a;border-color:#14702a;color:#fff}
 </style></head><body>
 <main>
 <header><h1><svg viewBox="0 0 46 34" aria-label="Kassette"><rect x="1" y="3" width="44" height="28" rx="3" fill="#161616"/><rect x="5" y="7" width="36" height="16" rx="1" fill="#f7b718"/><rect x="5" y="7" width="36" height="4" fill="#c8102e"/><rect x="11" y="13" width="24" height="8" rx="4" fill="#fff"/><circle cx="16" cy="17" r="2.5" fill="#161616"/><circle cx="30" cy="17" r="2.5" fill="#161616"/><path d="M11 31l3-5h18l3 5z" fill="#77746c"/></svg>Tape <span>Buddy</span><svg viewBox="0 0 34 34" aria-label="Bandspule" style="width:36px;height:36px"><circle cx="17" cy="17" r="16" fill="#b9b9b3" stroke="#161616" stroke-width="1.5"/><g fill="#161616"><path d="M17 4a13 13 0 0 1 8 2.8l-5 6.4a5 5 0 0 0-3-1z"/><path d="M29 22a13 13 0 0 1-5.800 6.400l-3.500-7.400a5 5 0 0 0 2-2.300z"/><path d="M6 24.500a13 13 0 0 1-1.700-8.500l8.100.5a5 5 0 0 0 .6 3.100z"/></g><circle cx="17" cy="17" r="3" fill="#c8102e"/></svg></h1><div><button id="mk" data-i="cas">Kassette</button> <button id="mr" data-i="reel">Tonband</button></div></header><div class="stripes"></div>
@@ -108,6 +109,7 @@ Object.entries({"de": {"drop": "Titel aus Apple Music hierher ziehen oder mit �
 Object.entries({"de": {"copied": "Skript für Seite {s} kopiert. Skripteditor öffnen → Neues Dokument → ⌘V → ▶. Titel müssen in deiner Mediathek sein.", "copyfail": "Kopieren nicht möglich. Skript unten markieren und ⌘C drücken."}, "en": {"copied": "Script for side {s} copied. Open Script Editor → New Document → ⌘V → ▶. Tracks must be in your library.", "copyfail": "Could not copy. Select the script below and press ⌘C."}, "fr": {"copied": "Script de la face {s} copié. Éditeur de script → Nouveau document → ⌘V → ▶. Les titres doivent être dans votre bibliothèque.", "copyfail": "Copie impossible. Sélectionnez le script ci-dessous puis ⌘C."}, "es": {"copied": "Script de la cara {s} copiado. Editor de Scripts → Nuevo documento → ⌘V → ▶. Los temas deben estar en tu biblioteca.", "copyfail": "No se pudo copiar. Selecciona el script de abajo y pulsa ⌘C."}}).forEach(([l,o])=>Object.assign(TXT[l],o));
 Object.entries({"de": {"open": "▶ Skripteditor öffnen ({s})", "copied": "Bereit. Grünen Knopf klicken, im Skripteditor dann ▶. Falls sich nichts öffnet: Skript liegt in der Zwischenablage (⌘V). Titel müssen in der Mediathek sein."}, "en": {"open": "▶ Open Script Editor ({s})", "copied": "Ready. Click the green button, then ▶ in Script Editor. If nothing opens, the script is on the clipboard (⌘V). Tracks must be in your library."}, "fr": {"open": "▶ Ouvrir Éditeur de script ({s})", "copied": "Prêt. Cliquez sur le bouton vert puis sur ▶ dans l’éditeur. Sinon le script est dans le presse-papiers (⌘V). Titres requis dans la bibliothèque."}, "es": {"open": "▶ Abrir Editor de Scripts ({s})", "copied": "Listo. Pulsa el botón verde y luego ▶ en el editor. Si no se abre, el script está en el portapapeles (⌘V). Temas en la biblioteca."}}).forEach(([l,o])=>Object.assign(TXT[l],o));
 Object.entries({"de": {"npl": "▶ Seite {s} aufnehmen", "nstop": "■ Stopp", "nprep": "Titel werden vorbereitet ...", "ncount": "Jetzt am Deck auf Aufnahme drücken. Start in {n}", "ngap": "Pause", "ndone": "Seite {s} fertig. Aufnahme stoppen.", "nstopped": "Gestoppt.", "nmiss": "Nicht im Apple-Katalog gefunden, bitte über die Suche neu hinzufügen: ", "e_auth": "Bitte Zugriff erlauben: Systemeinstellungen → Datenschutz & Sicherheit → Medien & Apple Music.", "e_sub": "Kein aktives Apple-Music-Abo gefunden.", "e_break": "Wiedergabe unterbrochen bei: ", "e_start": "Titel startet nicht: "}, "en": {"npl": "▶ Record side {s}", "nstop": "■ Stop", "nprep": "Preparing tracks ...", "ncount": "Press record on the deck now. Starting in {n}", "ngap": "Gap", "ndone": "Side {s} finished. Stop recording.", "nstopped": "Stopped.", "nmiss": "Not found in the Apple catalogue, please add again via search: ", "e_auth": "Please allow access: System Settings → Privacy & Security → Media & Apple Music.", "e_sub": "No active Apple Music subscription found.", "e_break": "Playback interrupted at: ", "e_start": "Track does not start: "}, "fr": {"npl": "▶ Enregistrer face {s}", "nstop": "■ Stop", "nprep": "Préparation des titres ...", "ncount": "Lancez l’enregistrement. Départ dans {n}", "ngap": "Pause", "ndone": "Face {s} terminée. Arrêtez l’enregistrement.", "nstopped": "Arrêté.", "nmiss": "Introuvable dans le catalogue Apple, à rajouter via la recherche : ", "e_auth": "Autorisez l’accès : Réglages Système → Confidentialité et sécurité → Médias et Apple Music.", "e_sub": "Aucun abonnement Apple Music actif.", "e_break": "Lecture interrompue à : ", "e_start": "Le titre ne démarre pas : "}, "es": {"npl": "▶ Grabar cara {s}", "nstop": "■ Parar", "nprep": "Preparando temas ...", "ncount": "Pulsa grabar en la pletina. Empieza en {n}", "ngap": "Pausa", "ndone": "Cara {s} terminada. Detén la grabación.", "nstopped": "Detenido.", "nmiss": "No encontrado en el catálogo de Apple, añádelo de nuevo con la búsqueda: ", "e_auth": "Permite el acceso: Ajustes del Sistema → Privacidad y seguridad → Contenido y Apple Music.", "e_sub": "No hay suscripción activa a Apple Music.", "e_break": "Reproducción interrumpida en: ", "e_start": "El tema no empieza: "}}).forEach(([l,o])=>Object.assign(TXT[l],o));
+Object.entries({"de": {"pre": "Vorhören", "nopre": "Keine Hörprobe verfügbar: ", "again": "Hörprobe geladen, bitte nochmal klicken."}, "en": {"pre": "Preview", "nopre": "No preview available: ", "again": "Preview loaded, please click again."}, "fr": {"pre": "Pré-écouter", "nopre": "Aucun extrait disponible : ", "again": "Extrait chargé, cliquez à nouveau."}, "es": {"pre": "Escuchar muestra", "nopre": "Sin muestra disponible: ", "again": "Muestra cargada, pulsa otra vez."}}).forEach(([l,o])=>Object.assign(TXT[l],o));
 const L=k=>(TXT[S.lang]||TXT.de)[k];
 const auto=(navigator.language||'de').slice(0,2);
 let S={lang:['de','en','fr','es'].includes(auto)?auto:'en',theme:'80',mode:'k',m:540,v:19,len:60,tracks:[],name:'',gap:2,res:15},nextId=1,playing=null;
@@ -135,17 +137,32 @@ function render(){
  $('mk').className=S.mode==='k'?'on':'';$('mr').className=S.mode==='r'?'on':'';$('kas').style.display=S.mode==='k'?'':'none';$('reel').style.display=S.mode==='r'?'':'none';$('m').value=S.m;$('v').value=S.v;$('info').textContent=`${fmt(full())} ${L('perside')}`+(S.mode==='r'?' · '+L('qt'):'');$('prn').textContent=L(S.mode==='r'?'prnR':'prnK');
  $('c60').className=S.len===60?'on':'';$('c90').className=S.len===90?'on':'';
  $('sides').innerHTML=['A','B','X'].map(k=>{const a=side(k),u=used(a),c=cap();if(k==='X'&&!a.length)return'';
-  return`<section class="${k!=='X'&&u>c?'over':''}"><h2>${k==='X'?L('rest'):L('side')+' '+k}</h2>${k==='X'?'':`<div class="bar"><i style="width:${Math.min(100,u/c*100||0)}%"></i></div><small>${fmt(u)} ${L('used')} · ${fmt(c-u)} ${L('free')}</small> ${a.some(t=>files[t.id])?`<button data-play="${k}">▶ ${L('play')}</button> <button data-stop="1">■</button>`:''}`}<ol>${a.map(t=>`<li><span title="${esc(label(t))}">${playing===t.id?'▶ ':''}${esc(label(t))}</span><a class="am" title="Apple Music" href="${esc(amUrl(t))}">♫</a><small>${fmt(t.sec)}</small><button title="${L('up')}" data-up="${t.id}">↑</button>${['A','B','X'].filter(x=>x!==k).map(x=>`<button data-to="${x}" data-id="${t.id}">${x==='X'?'–':x}</button>`).join('')}<button title="${L('del')}" data-del="${t.id}">✕</button></li>`).join('')}</ol></section>`}).join('');
+  return`<section class="${k!=='X'&&u>c?'over':''}"><h2>${k==='X'?L('rest'):L('side')+' '+k}</h2>${k==='X'?'':`<div class="bar"><i style="width:${Math.min(100,u/c*100||0)}%"></i></div><small>${fmt(u)} ${L('used')} · ${fmt(c-u)} ${L('free')}</small> ${a.some(t=>files[t.id])?`<button data-play="${k}">▶ ${L('play')}</button> <button data-stop="1">■</button>`:''}`}<ol>${a.map(t=>`<li><span title="${esc(label(t))}">${playing===t.id?'▶ ':''}${esc(label(t))}</span><button class="pre${pvKey==='t'+t.id?' on':''}" title="${L('pre')}" aria-label="${L('pre')}" data-pre="${t.id}">${pvKey==='t'+t.id?'■':'🎧'}</button><a class="am" title="Apple Music" href="${esc(amUrl(t))}">♫</a><small>${fmt(t.sec)}</small><button title="${L('up')}" data-up="${t.id}">↑</button>${['A','B','X'].filter(x=>x!==k).map(x=>`<button data-to="${x}" data-id="${t.id}">${x==='X'?'–':x}</button>`).join('')}<button title="${L('del')}" data-del="${t.id}">✕</button></li>`).join('')}</ol></section>`}).join('');
  if(typeof asButtons==='function'&&window.asReady)asButtons();
  save()}
 $('sides').onclick=e=>{const d=e.target.dataset;
+ if(d.pre){const t=S.tracks.find(t=>t.id==d.pre);return preview('t'+t.id,t)}
  if(d.play)return play(d.play);if(d.stop){$('player').pause();playing=null;return render()}
  if(d.to){const t=S.tracks.find(t=>t.id==d.id);t.side=d.to;S.tracks.splice(S.tracks.indexOf(t),1);S.tracks.push(t)}
  if(d.up){const i=S.tracks.findIndex(t=>t.id==d.up),t=S.tracks[i];for(let j=i-1;j>=0;j--)if(S.tracks[j].side===t.side){S.tracks.splice(i,1);S.tracks.splice(j,0,t);break}}
+ if(d.del&&pvKey==='t'+d.del)stopPreview();
  if(d.del)S.tracks=S.tracks.filter(t=>t.id!=d.del);
  render()};
+let pvKey=null,pvRun=0;const pv=new Audio();
+function pvMark(){document.querySelectorAll('[data-pre]').forEach(b=>{const on=pvKey==='t'+b.dataset.pre;b.textContent=on?'■':'🎧';b.classList.toggle('on',on)});
+ document.querySelectorAll('[data-hp]').forEach(b=>{const on=pvKey==='h'+b.dataset.hp;b.textContent=on?'■':'🎧';b.classList.toggle('on',on)})}
+function stopPreview(){pvRun++;pvKey=null;pv.pause();pvMark()}
+pv.onended=stopPreview;
+// t: a list track, or {pv,title,artist} from a search hit
+async function preview(key,t){if(deckOn||playing)return;if(pvKey===key)return stopPreview();stopPreview();
+ const my=pvRun;pvKey=key;pvMark();let src=files[t.id]||t.pv,info=label(t);
+ if(!src){try{const id=await catId(t),h=id?(await api(`https://itunes.apple.com/lookup?id=${id}&country=${store()}`)).find(isSong):null;
+   if(h){t.pv=h.previewUrl||'';src=t.pv;info=h.artistName+' - '+h.trackName+(h.collectionName?' ('+h.collectionName+')':'')}save()}catch(e){if(my===pvRun){stopPreview();say(L('net'))}return}}
+ if(my!==pvRun)return;if(!src){stopPreview();return say(L('nopre')+label(t))}
+ pv.src=src;try{await pv.play();if(my===pvRun)say(L('pre')+': '+info)}
+ catch(e){if(my!==pvRun)return;stopPreview();if(e.name==='NotAllowedError')return say(L('again'));if(!files[t.id])t.pv='';say(L('nopre')+label(t))}}
 let timer;
-function play(k){clearTimeout(timer);const q=side(k).filter(t=>files[t.id]),p=$('player');let i=0;
+function play(k){stopPreview();clearTimeout(timer);const q=side(k).filter(t=>files[t.id]),p=$('player');let i=0;
  const go=()=>{const t=q[i++];if(!t){playing=null;return render()}playing=t.id;p.src=files[t.id];p.play();render()};
  p.onended=()=>timer=setTimeout(go,S.gap*1000);p.onpause=()=>clearTimeout(timer);go()}
 function parseLines(text){let bad=0,n=0;for(const l of text.split(/\r?\n/)){if(!l.trim())continue;const m=l.trim().match(/^(.*?)[\s,;|\t]+\(?(\d{1,3}):([0-5]\d)\)?$/);if(!m){bad++;continue}const p=m[1].split(/\s+[-–]\s+/);push(p.length>1?p.slice(1).join(' - '):p[0],p.length>1?p[0]:'',+m[2]*60+ +m[3]);n++}return{n,bad}}
@@ -160,7 +177,7 @@ async function readAudio(list){let n=0,bad=0;for(const f of list){const url=URL.
  if(!(sec>0&&isFinite(sec))){bad++;continue}const p=f.name.replace(/\.[^.]+$/,'').split(/\s+-\s+/),title=p.length>1?p.slice(1).join(' - '):p[0],artist=p.length>1?p[0]:'';
  const old=S.tracks.find(t=>!files[t.id]&&t.title===title&&t.artist===artist);files[(old||push(title,artist,sec)).id]=url;n++}done({n,bad})}
 $('aud').onchange=async e=>{await readAudio(e.target.files);e.target.value=''};
-$('clear').onclick=()=>{if(S.tracks.length&&confirm(L('confirm'))){S.tracks=[];$('msg').textContent='';render()}};
+$('clear').onclick=()=>{if(S.tracks.length&&confirm(L('confirm'))){stopPreview();S.tracks=[];$('msg').textContent='';render()}};
 $('c60').onclick=()=>{S.len=60;sequential();render()};$('c90').onclick=()=>{S.len=90;sequential();render()};
 $('mk').onclick=()=>{S.mode='k';sequential();render()};$('mr').onclick=()=>{S.mode='r';sequential();render()};
 $('m').onchange=e=>{S.m=+e.target.value;sequential();render()};$('v').onchange=e=>{S.v=+e.target.value;sequential();render()};
@@ -191,7 +208,7 @@ async function catId(t){if(t.cat)return t.cat;const m=(t.url||'').match(/[?&]i=(
  const ok=res.filter(h=>plain(h.trackName).startsWith(base)&&(!t.artist||plain(h.artistName).includes(plain(t.artist)))&&Math.abs(h.trackTimeMillis/1000-t.sec)<=5).sort((a,b)=>Math.abs(a.trackTimeMillis/1000-t.sec)-Math.abs(b.trackTimeMillis/1000-t.sec))[0];
  return t.cat=ok?ok.trackId:null}
 const deck=(text,pct=0)=>{$('deck').hidden=false;$('dtext').textContent=text;$('dbar').style.width=Math.min(100,pct)+'%'};
-async function recordSide(k){if(deckOn)return;deckOn=true;asButtons();$('asmsg').textContent='';deck(L('nprep'));
+async function recordSide(k){if(deckOn)return;stopPreview();deckOn=true;asButtons();$('asmsg').textContent='';deck(L('nprep'));
  const list=side(k),miss=[];try{for(const t of list)if(!await catId(t))miss.push(label(t))}catch(e){deckOn=false;deck(L('net'));return asButtons()}
  save();if(!deckOn)return;if(miss.length){deckOn=false;deck(L('nmiss')+miss.join(', '));return asButtons()}
  queue=list.map(t=>t.id);nat({cmd:'play',side:k,gap:S.gap,tracks:list.map(t=>({id:String(t.cat),title:t.title,artist:t.artist||'',seconds:t.sec}))})}
@@ -217,7 +234,7 @@ let jp=0;
 const api=url=>new Promise((ok,no)=>{const n='tbcb'+(++jp),el=document.createElement('script'),end=()=>{clearTimeout(t);el.remove();window[n]=()=>{}},t=setTimeout(()=>{end();no()},8000);
  window[n]=d=>{end();ok(d.results||[])};el.onerror=()=>{end();no()};el.src=url+'&callback='+n;document.head.appendChild(el)});
 const store=h=>h||((navigator.language||'').split('-')[1]||'AT').toLowerCase();
-const addHit=h=>{push(h.trackName,h.artistName,h.trackTimeMillis/1000); const t=S.tracks.at(-1);t.url=h.trackViewUrl||'';t.cat=h.trackId||null};
+const addHit=h=>{push(h.trackName,h.artistName,h.trackTimeMillis/1000); const t=S.tracks.at(-1);t.url=h.trackViewUrl||'';t.cat=h.trackId||null;t.pv=h.previewUrl||''};
 const isSong=h=>h.wrapperType==='track'&&h.trackName&&h.trackTimeMillis>0;
 const say=t=>$('msg').textContent=t;
 async function links(urls){let n=0;try{for(const u of urls){let x;try{x=new URL(u)}catch(e){continue}
@@ -238,13 +255,14 @@ addEventListener('dragleave',e=>{if(!e.relatedTarget)$('drop').classList.remove(
 addEventListener('drop',e=>{e.preventDefault();$('drop').classList.remove('hot');const d=e.dataTransfer;if(d.files.length)return takeFiles(d.files);
  const text=d.getData('text/uri-list')||d.getData('text/plain')||d.getData('text/html');text?takeText(text):say(L('nodata')+(d.types.length?' ['+[...d.types].join(', ')+']':''))});
 addEventListener('paste',e=>{if(/INPUT|TEXTAREA/.test(e.target.tagName))return;const t=e.clipboardData.getData('text/plain');if(t){e.preventDefault();takeText(t)}});
-let sn=0;const clearHits=()=>{sn++;$('hits').innerHTML=''};
+let sn=0;const clearHits=()=>{sn++;if(pvKey&&pvKey[0]==='h')stopPreview();$('hits').innerHTML=''};
 $('q').oninput=()=>{if(!$('q').value.trim()){clearHits();say('')}};
 async function search(){const q=$('q').value.trim();if(!q)return;if(/apple\.com\//.test(q)){$('q').value='';return takeText(q)}
  clearHits();const my=sn;let res;try{res=(await api(`https://itunes.apple.com/search?media=music&entity=song&limit=8&country=${store()}&term=${encodeURIComponent(q)}`)).filter(isSong)}catch(e){return say(L('net'))}
  if(my!==sn)return;
- say(res.length?'':L('none'));$('hits').innerHTML=res.map((h,i)=>`<button data-h="${i}"><span>+ ${esc(h.artistName)} - ${esc(h.trackName)}</span><small>${fmt(h.trackTimeMillis/1000)}</small></button>`).join('');
- $('hits').onclick=e=>{const b=e.target.closest('[data-h]');if(!b)return;addHit(res[b.dataset.h]);clearHits();$('q').value='';$('q').focus();done({n:1,bad:0})}}
+ say(res.length?'':L('none'));$('hits').innerHTML=res.map((h,i)=>`<div><button data-h="${i}" title="${esc(h.collectionName||'')}"><span>+ ${esc(h.artistName)} - ${esc(h.trackName)}</span><small>${fmt(h.trackTimeMillis/1000)}</small></button><button class="pre" title="${L('pre')}" aria-label="${L('pre')}" data-hp="${i}">🎧</button></div>`).join('');
+ $('hits').onclick=e=>{const hp=e.target.closest('[data-hp]');if(hp){const h=res[hp.dataset.hp];return preview('h'+hp.dataset.hp,{pv:h.previewUrl||'',cat:h.trackId,title:h.trackName,artist:h.artistName,sec:h.trackTimeMillis/1000})}
+ const b=e.target.closest('[data-h]');if(!b)return;addHit(res[b.dataset.h]);clearHits();$('q').value='';$('q').focus();done({n:1,bad:0})}}
 $('q').addEventListener('paste',e=>{const t=e.clipboardData.getData('text/plain');if(/apple\.com\/|\t|\n/.test(t)){e.preventDefault();takeText(t)}});
 $('find').onclick=search;$('q').onkeydown=e=>{if(e.key==='Enter')search()};
 $('lang').onchange=e=>{S.lang=e.target.value;$('msg').textContent='';render()};
