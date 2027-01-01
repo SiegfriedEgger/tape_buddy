@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tape Buddy</title>
+<style>
+:root{color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:#f6f1e7;color:#222;font:15px/1.45 system-ui,sans-serif}
+main{max-width:920px;margin:auto;padding:16px}
+h1{margin:0;font-size:28px}h1 span{color:#d9480f}h2{font-size:16px;margin:0 0 8px}
+header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+section{background:#fff;border:1px solid #ddd3c0;border-radius:10px;padding:14px;margin-top:12px}
+button,.btn{font:inherit;background:#fff;color:#222;border:1px solid #b9ad95;border-radius:7px;padding:6px 11px;cursor:pointer;display:inline-block}
+button.on,button.main{background:#d9480f;border-color:#d9480f;color:#fff}
+textarea,input[type=text],input[type=number]{font:inherit;border:1px solid #b9ad95;border-radius:7px;padding:7px;background:#fff;color:#222}
+textarea{width:100%;height:120px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.sides{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
+.bar{height:10px;background:#eee6d6;border-radius:5px;overflow:hidden}.bar i{display:block;height:100%;background:#2b8a3e}.over .bar i{background:#c92a2a}
+ol{list-style:none;padding:0;margin:8px 0 0}li{display:flex;gap:4px;align-items:center;border-top:1px solid #eee6d6;padding:4px 0}
+li span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}li button{padding:1px 7px}
+small{color:#6b6252}
+#print{display:none}
+@media print{
+@page{margin:12mm}
+body{background:#fff}main{display:none}#print{display:block;color:#000}
+.jc{display:flex;width:93.5mm;height:101.5mm;border:.2mm solid #000;margin-bottom:10mm;break-inside:avoid}
+.jc>div{height:100%;overflow:hidden;border-right:.2mm dashed #888}.jc>div:last-child{border:0}
+.flap{width:16mm}.spine{width:12.5mm;writing-mode:vertical-rl;text-align:center;font-weight:700;font-size:9pt;line-height:12.5mm;white-space:nowrap}
+.front{width:65mm;padding:3mm}.front b{font-size:11pt}.front h4{margin:1.5mm 0 .5mm;font-size:8pt;border-bottom:.2mm solid #000}
+.front p{margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.flap{writing-mode:vertical-rl;padding:3mm;font-size:8pt}
+.lab{display:inline-block;width:89mm;height:42mm;border:.2mm solid #000;border-radius:2mm;padding:3mm;margin:0 4mm 4mm 0;break-inside:avoid;font-size:9pt}
+.lab strong{font-size:22pt;float:left;margin-right:3mm}
+}
+
+/* 80er HiFi */
+body{background:#efe8d8;font-family:"Helvetica Neue",Arial,sans-serif}
+header{background:linear-gradient(#f4f4f2,#cfcfca);border:1px solid #a9a9a2;border-radius:10px 10px 0 0;padding:14px 16px}
+h1{display:flex;align-items:center;gap:10px;font-style:italic;font-weight:900;font-size:34px;text-transform:uppercase;letter-spacing:1px;color:#161616}
+h1 span{color:#c8102e}h1 svg{width:46px;height:34px;flex:none}
+.stripes{height:22px;background:linear-gradient(#c8102e 0 6px,#efe8d8 6px 8px,#f26a21 8px 14px,#efe8d8 14px 16px,#f7b718 16px 22px)}
+section{border:1px solid #bdb6a4;border-top:4px solid #161616;border-radius:4px}
+h2{text-transform:uppercase;letter-spacing:2px;font-size:13px}
+button,.btn{border:1px solid #77746c;background:linear-gradient(#fff,#dcdbd5);border-radius:3px}
+button.on,button.main{background:linear-gradient(#f26a21,#d4480c);border-color:#9c3305;color:#fff}
+.bar{height:14px;background:#161616;border-radius:2px;padding:3px}.bar i{background:repeating-linear-gradient(90deg,#f7b718 0 7px,#161616 7px 10px)}
+.over .bar i{background:repeating-linear-gradient(90deg,#c8102e 0 7px,#161616 7px 10px)}
+select{font:inherit;border:1px solid #77746c;border-radius:3px;padding:6px;background:#fff;color:#222}
+@media print{body{background:#fff}.box{width:170mm;min-height:170mm;border:.2mm solid #000;padding:6mm;columns:2;column-gap:6mm;font-size:9pt}.box h3{column-span:all;margin:0 0 3mm}.box h4{margin:2mm 0 1mm;border-bottom:.3mm solid #000}.box p{margin:0;break-inside:avoid}
+.strip{width:170mm;height:18mm;border:.2mm solid #000;margin-top:6mm;text-align:center;line-height:18mm;font-weight:700}}
+
+/* Farbthemen */
+.themes{display:flex;gap:6px;justify-content:flex-end;align-items:center;margin-top:8px}
+@media screen{
+body.xp{background:linear-gradient(#5a8edb,#a9c6f0) fixed;font-family:Tahoma,Verdana,sans-serif}
+.xp header{background:linear-gradient(#2a8bff,#0054e3 55%,#003db3);border-color:#0031a0}.xp h1,.xp h1 span{color:#fff}.xp h1 span{color:#ffd23f}
+.xp .stripes{background:linear-gradient(#e4552c 0 6px,transparent 6px 8px,#54a72f 8px 14px,transparent 14px 16px,#ffc20e 16px 22px)}
+.xp section{background:#ece9d8;border-color:#0054e3;border-top-color:#0054e3}
+.xp button,.xp .btn{background:linear-gradient(#fff,#ece9d8);border-color:#003c74}
+.xp button.on,.xp button.main{background:linear-gradient(#6fd05a,#2f8f24);border-color:#1f6a17;color:#fff}
+.xp .bar{background:#fff;border:1px solid #7f9db9}.xp .bar i{background:repeating-linear-gradient(90deg,#3cc52f 0 7px,#fff 7px 10px)}
+body.mac{background:#ececef;font-family:-apple-system,BlinkMacSystemFont,Inter,"Segoe UI",sans-serif}
+.mac header{background:#f6f6f7;border-color:#d0d0d5}.mac h1,.mac h1 span{color:#1d1d1f}
+.mac .stripes{background:linear-gradient(#007aff 0 6px,transparent 6px 8px,#5856d6 8px 14px,transparent 14px 16px,#af52de 16px 22px)}
+.mac section{border-color:#d8d8dd;border-top-color:#007aff}
+.mac button,.mac .btn{background:#fff;border-color:#c4c4c9;border-radius:6px}
+.mac button.on,.mac button.main{background:#007aff;border-color:#007aff;color:#fff}
+.mac .bar{background:#e5e5ea}.mac .bar i{background:repeating-linear-gradient(90deg,#007aff 0 7px,#e5e5ea 7px 10px)}
+.xp .over .bar i,.mac .over .bar i{background:#ff3b30}
+}
+</style></head><body>
+<main>
+<header><h1><svg viewBox="0 0 46 34" aria-label="Kassette"><rect x="1" y="3" width="44" height="28" rx="3" fill="#161616"/><rect x="5" y="7" width="36" height="16" rx="1" fill="#f7b718"/><rect x="5" y="7" width="36" height="4" fill="#c8102e"/><rect x="11" y="13" width="24" height="8" rx="4" fill="#fff"/><circle cx="16" cy="17" r="2.5" fill="#161616"/><circle cx="30" cy="17" r="2.5" fill="#161616"/><path d="M11 31l3-5h18l3 5z" fill="#77746c"/></svg>Tape <span>Buddy</span><svg viewBox="0 0 34 34" aria-label="Bandspule" style="width:36px;height:36px"><circle cx="17" cy="17" r="16" fill="#b9b9b3" stroke="#161616" stroke-width="1.5"/><g fill="#161616"><path d="M17 4a13 13 0 0 1 8 2.8l-5 6.4a5 5 0 0 0-3-1z"/><path d="M29 22a13 13 0 0 1-5.800 6.400l-3.500-7.400a5 5 0 0 0 2-2.300z"/><path d="M6 24.500a13 13 0 0 1-1.700-8.500l8.100.5a5 5 0 0 0 .6 3.100z"/></g><circle cx="17" cy="17" r="3" fill="#c8102e"/></svg></h1><div><button id="mk">Kassette</button> <button id="mr">Tonband</button></div></header><div class="stripes"></div>
+<div class="themes">Farben <button data-theme="80">80er</button><button data-theme="xp">Windows XP</button><button data-theme="mac">macOS 15</button></div>
+<section><div class="row" style="margin:0" id="kas"><button id="c60">C60</button><button id="c90">C90</button></div><div class="row" style="margin:0" id="reel"><label>Bandlänge <select id="m"><option value="360">360 m (18 cm)</option><option value="540">540 m (18 cm Longplay)</option><option value="720">720 m (26,5 cm)</option><option value="1080">1080 m (26,5 cm Longplay)</option></select></label><label>Tempo <select id="v"><option value="9.5">9,5 cm/s</option><option value="19">19 cm/s</option><option value="38">38 cm/s</option></select></label></div><div class="row"><small id="info"></small></div></section>
+<section>
+<h2>Titel laden</h2>
+<textarea id="in" placeholder="Eine Zeile pro Titel, Länge am Ende:&#10;Interpret - Titel 3:45"></textarea>
+<div class="row"><button class="main" id="add">Zeilen übernehmen</button>
+<label class="btn">Playlist-Export (.txt)<input type="file" id="txt" accept=".txt" hidden></label>
+<label class="btn">Audiodateien<input type="file" id="aud" accept="audio/*" multiple hidden></label>
+<button id="clear">Alles leeren</button></div>
+<small>Apple Music am Mac: Playlist wählen, Ablage → Mediathek → Playlist exportieren, Format „Unformatierter Text“.</small>
+<div class="row" id="msg"></div>
+</section>
+<section>
+<div class="row" style="margin:0"><input type="text" id="name" placeholder="Name des Tapes">
+<label>Pause <input type="number" id="gap" min="0" max="10" value="2" style="width:64px"> s</label>
+<label>Reserve je Seite <input type="number" id="res" min="0" max="120" value="15" style="width:70px"> s</label></div>
+<div class="row"><button class="main" id="opt">Optimal füllen</button><button id="seq">Reihenfolge behalten</button>
+<button id="prn">J-Card und Labels drucken</button><button id="as">AppleScript (Mac)</button></div>
+</section>
+<div class="sides" id="sides"></div>
+<audio id="player"></audio>
+</main>
+<div id="print"></div>
+<script>
+const $=i=>document.getElementById(i),KEY='tapebuddy';
+let S={theme:'80',mode:'k',m:540,v:19,len:60,tracks:[],name:'',gap:2,res:15},nextId=1,playing=null;
+const files={};
+try{Object.assign(S,JSON.parse(localStorage.getItem(KEY))||{});nextId=1+Math.max(0,...S.tracks.map(t=>t.id))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const fmt=s=>{const n=s<0;s=Math.round(Math.abs(s));return(n?'-':'')+Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const full=()=>S.mode==='r'?Math.floor(S.m*100/S.v):S.len*30;
+const cap=()=>full()-S.res;
+const medium=()=>S.mode==='r'?`${S.m} m · ${String(S.v).replace('.',',')} cm/s`:'C'+S.len;
+const label=t=>t.artist?t.artist+' - '+t.title:t.title;
+const side=k=>S.tracks.filter(t=>t.side===k);
+const used=a=>a.reduce((s,t)=>s+t.sec,0)+Math.max(0,a.length-1)*S.gap;
+function push(title,artist,sec){const t={id:nextId++,title,artist,sec:Math.round(sec),side:'X'};S.tracks.push(t);return t}
+function sequential(){let k='A',u=0;for(const t of S.tracks){let need=t.sec+(u?S.gap:0);if(k!=='X'&&u+need>cap()){k=k==='A'?'B':'X';u=0;need=t.sec;if(need>cap())k='X'}t.side=k;u+=need}}
+function best(list){const C=cap()+S.gap;if(C<=0)return new Set();const from=Array(C+1).fill(null);from[0]=true;
+ for(const t of list){const w=t.sec+S.gap;for(let c=C;c>=w;c--)if(!from[c]&&from[c-w])from[c]={t,p:c-w}}
+ let c=C;while(!from[c])c--;const out=new Set();while(c){out.add(from[c].t);c=from[c].p}return out}
+function optimize(){S.tracks.forEach(t=>t.side='X');const a=best(S.tracks);a.forEach(t=>t.side='A');best(S.tracks.filter(t=>!a.has(t))).forEach(t=>t.side='B')}
+function render(){
+ document.body.className=S.theme==='80'?'':S.theme;document.querySelectorAll('[data-theme]').forEach(b=>{b.className=b.dataset.theme===S.theme?'on':'';b.onclick=()=>{S.theme=b.dataset.theme;render()}});
+ $('mk').className=S.mode==='k'?'on':'';$('mr').className=S.mode==='r'?'on':'';$('kas').style.display=S.mode==='k'?'':'none';$('reel').style.display=S.mode==='r'?'':'none';$('m').value=S.m;$('v').value=S.v;$('info').textContent=`${fmt(full())} pro Seite`+(S.mode==='r'?' · Viertelspur/Stereo, zwei Seiten':'');$('prn').textContent=S.mode==='r'?'Schachteleinleger drucken':'J-Card und Labels drucken';
+ $('c60').className=S.len===60?'on':'';$('c90').className=S.len===90?'on':'';
+ $('sides').innerHTML=['A','B','X'].map(k=>{const a=side(k),u=used(a),c=cap();if(k==='X'&&!a.length)return'';
+  return`<section class="${k!=='X'&&u>c?'over':''}"><h2>${k==='X'?'Passt nicht / übrig':'Seite '+k}</h2>${k==='X'?'':`<div class="bar"><i style="width:${Math.min(100,u/c*100||0)}%"></i></div><small>${fmt(u)} belegt · ${fmt(c-u)} frei</small> ${a.some(t=>files[t.id])?`<button data-play="${k}">▶ Seite abspielen</button> <button data-stop="1">■</button>`:''}`}<ol>${a.map(t=>`<li><span title="${esc(label(t))}">${playing===t.id?'▶ ':''}${esc(label(t))}</span><small>${fmt(t.sec)}</small><button title="nach oben" data-up="${t.id}">↑</button>${['A','B','X'].filter(x=>x!==k).map(x=>`<button data-to="${x}" data-id="${t.id}">${x==='X'?'–':x}</button>`).join('')}<button title="löschen" data-del="${t.id}">✕</button></li>`).join('')}</ol></section>`}).join('');
+ save()}
+$('sides').onclick=e=>{const d=e.target.dataset;
+ if(d.play)return play(d.play);if(d.stop){$('player').pause();playing=null;return render()}
+ if(d.to){const t=S.tracks.find(t=>t.id==d.id);t.side=d.to;S.tracks.splice(S.tracks.indexOf(t),1);S.tracks.push(t)}
+ if(d.up){const i=S.tracks.findIndex(t=>t.id==d.up),t=S.tracks[i];for(let j=i-1;j>=0;j--)if(S.tracks[j].side===t.side){S.tracks.splice(i,1);S.tracks.splice(j,0,t);break}}
+ if(d.del)S.tracks=S.tracks.filter(t=>t.id!=d.del);
+ render()};
+let timer;
+function play(k){clearTimeout(timer);const q=side(k).filter(t=>files[t.id]),p=$('player');let i=0;
+ const go=()=>{const t=q[i++];if(!t){playing=null;return render()}playing=t.id;p.src=files[t.id];p.play();render()};
+ p.onended=()=>timer=setTimeout(go,S.gap*1000);p.onpause=()=>clearTimeout(timer);go()}
+function parseLines(text){let bad=0,n=0;for(const l of text.split(/\r?\n/)){if(!l.trim())continue;const m=l.trim().match(/^(.*?)[\s,;|\t]+\(?(\d{1,3}):([0-5]\d)\)?$/);if(!m){bad++;continue}const p=m[1].split(/\s+[-–]\s+/);push(p.length>1?p.slice(1).join(' - '):p[0],p.length>1?p[0]:'',+m[2]*60+ +m[3]);n++}return{n,bad}}
+function parseExport(text){const rows=text.split(/\r\n|\r|\n/).filter(Boolean).map(r=>r.split('\t')),h=rows.shift()||[];
+ const col=(...n)=>h.findIndex(x=>n.includes(x.trim())),ti=col('Name'),ar=col('Artist','Interpret','Künstler'),du=col('Time','Dauer','Zeit');
+ if(ti<0||du<0)return null;let n=0,bad=0;for(const r of rows){const v=(r[du]||'').trim(),sec=v.includes(':')?v.split(':').reduce((s,x)=>s*60+ +x,0):+v;if(r[ti]&&sec>0){push(r[ti],r[ar]||'',sec);n++}else bad++}return{n,bad}}
+const done=r=>{$('msg').textContent=r?`${r.n} Titel übernommen${r.bad?`, ${r.bad} Zeilen ohne Länge übersprungen`:''}`:'Das ist kein erkannter Playlist-Export (Spalten Name und Dauer fehlen).';if(r&&r.n){sequential()}render()};
+$('add').onclick=()=>{const r=parseLines($('in').value);if(r.n)$('in').value='';done(r)};
+$('txt').onchange=async e=>{const f=e.target.files[0];if(!f)return;const b=new Uint8Array(await f.arrayBuffer());const enc=b[0]===255&&b[1]===254?'utf-16le':b[0]===254&&b[1]===255?'utf-16be':'utf-8';done(parseExport(new TextDecoder(enc).decode(b)));e.target.value=''};
+$('aud').onchange=async e=>{let n=0,bad=0;for(const f of e.target.files){const url=URL.createObjectURL(f),sec=await new Promise(res=>{const a=new Audio();a.onloadedmetadata=()=>res(a.duration);a.onerror=()=>res(0);a.src=url});
+ if(!(sec>0&&isFinite(sec))){bad++;continue}const p=f.name.replace(/\.[^.]+$/,'').split(/\s+-\s+/),title=p.length>1?p.slice(1).join(' - '):p[0],artist=p.length>1?p[0]:'';
+ const old=S.tracks.find(t=>!files[t.id]&&t.title===title&&t.artist===artist);files[(old||push(title,artist,sec)).id]=url;n++}e.target.value='';done({n,bad})};
+$('clear').onclick=()=>{if(S.tracks.length&&confirm('Alle Titel entfernen?')){S.tracks=[];$('msg').textContent='';render()}};
+$('c60').onclick=()=>{S.len=60;sequential();render()};$('c90').onclick=()=>{S.len=90;sequential();render()};
+$('mk').onclick=()=>{S.mode='k';sequential();render()};$('mr').onclick=()=>{S.mode='r';sequential();render()};
+$('m').onchange=e=>{S.m=+e.target.value;sequential();render()};$('v').onchange=e=>{S.v=+e.target.value;sequential();render()};
+for(const[i,k]of[['name','name'],['gap','gap'],['res','res']]){$(i).value=S[k];$(i).oninput=e=>{S[k]=k==='name'?e.target.value:Math.max(0,Math.round(+e.target.value||0));render()}}
+$('opt').onclick=()=>{optimize();render()};$('seq').onclick=()=>{sequential();render()};
+function buildPrint(){const n=esc(S.name||'Mixtape'),A=side('A'),B=side('B'),size=Math.max(4.5,Math.min(8,150/Math.max(1,A.length+B.length)));
+ const list=(k,a)=>`<h4>SEITE ${k} · ${fmt(used(a))}</h4>${a.map((t,i)=>`<p>${i+1}. ${esc(label(t))}</p>`).join('')}`;
+ if(S.mode==='r'){$('print').innerHTML=`<div class="box"><h3>${n} · ${medium()}</h3>${list('A',A)}${list('B',B)}</div><div class="strip">${n} · ${medium()}</div>`;return}
+ $('print').innerHTML=`<div class="jc"><div class="flap">C${S.len} · Tape Buddy</div><div class="spine">${n}</div><div class="front" style="font-size:${size}pt"><b>${n}</b>${list('A',A)}${list('B',B)}</div></div>`+['A','B'].map(k=>`<div class="lab"><strong>${k}</strong><b>${n}</b><br>C${S.len} · ${fmt(used(side(k)))}</div>`).join('')}
+addEventListener('beforeprint',buildPrint);$('prn').onclick=()=>{buildPrint();window.print()};
+$('as').onclick=()=>{const q=s=>'"'+s.replace(/\\/g,'\\\\').replace(/"/g,'\\"')+'"';
+ let s='tell application "Music"\n set missing to {}\n';
+ for(const k of['A','B']){const v='p'+k,pn=q('Tape Buddy Seite '+k);s+=` if exists user playlist ${pn} then\n  set ${v} to user playlist ${pn}\n  delete tracks of ${v}\n else\n  set ${v} to make new user playlist with properties {name:${pn}}\n end if\n`;
+  for(const t of side(k))s+=` try\n  duplicate (first track of library playlist 1 whose name is ${q(t.title)}${t.artist?' and artist is '+q(t.artist):''}) to ${v}\n on error\n  set end of missing to ${q(label(t))}\n end try\n`}
+ s+=' set AppleScript\'s text item delimiters to return\n if missing is not {} then display dialog "Nicht gefunden:" & return & (missing as text)\nend tell\n';
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([s],{type:'text/plain'}));a.download='tape-buddy.applescript';a.click();$('msg').textContent='Skript gespeichert: im Skripteditor öffnen und auf ▶ klicken.'};
+render();
+</script></body></html>
